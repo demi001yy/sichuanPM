@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>四川盆地2010-2020年PM2.5年均浓度变化</title>
+    <!-- 引入ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #164068;
+            /* R22 G64 B104 */
+            font-family: 'Segoe UI', 'Roboto', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            max-width: 1000px;
+            /* 与之前图表尺寸一致 */
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            padding: 0.8rem 0.6rem 0.4rem 0.6rem;
+        }
+
+        #chart-box {
+            width: 100%;
+            height: 460px;
+            /* 与之前图表高度一致 */
+            background: #ffffff;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+
+            #chart-box {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div id="chart-box"></div>
+    </div>
+
+    <script>
+        // 初始化图表容器
+        const myChart = echarts.init(document.getElementById('chart-box'));
+
+        // 图表配置项 — 紧致布局
+        const option = {
+            // 网格紧致，减少内边距
+            grid: {
+                left: '6%',
+                right: '5%',
+                top: '16%',
+                bottom: '12%',
+                containLabel: false
+            },
+            title: {
+                text: '四川盆地 2010-2020年 PM2.5年均浓度变化',
+                left: 'center',
+                top: 4,
+                textStyle: {
+                    fontSize: 15,
+                    fontWeight: 600,
+                    color: '#1e3c4a'
+                }
+            },
+            tooltip: {
+                trigger: 'axis',
+                backgroundColor: 'rgba(20,30,45,0.92)',
+                borderColor: '#2c7a5e',
+                borderWidth: 1,
+                textStyle: { color: 'white', fontSize: 12 },
+                formatter: function (params) {
+                    let p = params[0];
+                    return `<b>${p.axisValue}</b><br/>PM2.5年均浓度: <b>${p.value} μg/m³</b>`;
+                }
+            },
+            legend: {
+                data: ['PM2.5年均浓度'],
+                right: 16,
+                top: 8,
+                icon: 'roundRect',
+                itemWidth: 18,
+                itemHeight: 10,
+                textStyle: { fontSize: 11, fontWeight: 500, color: '#2c4a5e' }
+            },
+            xAxis: {
+                type: 'category',
+                data: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+                axisLabel: {
+                    fontSize: 10,
+                    fontWeight: 500,
+                    color: '#1f4a5e',
+                    margin: 6
+                },
+                axisLine: { lineStyle: { color: '#b0c8d8' } },
+                axisTick: { alignWithLabel: true, length: 6 }
+            },
+            yAxis: {
+                type: 'value',
+                name: 'PM2.5年均浓度 (μg/m³)',
+                nameLocation: 'middle',
+                nameGap: 38,
+                nameTextStyle: { fontSize: 11, fontWeight: 600, color: '#1f4a5e' },
+                min: 0,
+                max: 85,
+                interval: 10,
+                splitLine: {
+                    lineStyle: { color: '#e2e8ed', type: 'dashed' }
+                },
+                axisLabel: { fontSize: 10, color: '#2c5a74' }
+            },
+            series: [{
+                type: 'line',
+                data: [72, 75, 78, 81, 76, 62, 55, 48, 42, 38, 35],
+                symbol: 'circle',
+                symbolSize: 6,
+                lineStyle: {
+                    color: '#186899',
+                    width: 2.5
+                },
+                itemStyle: {
+                    color: '#186899',
+                    borderColor: '#ffffff',
+                    borderWidth: 1
+                },
+                areaStyle: {
+                    color: {
+                        type: 'linear',
+                        x: 0,
+                        y: 0,
+                        x2: 0,
+                        y2: 1,
+                        colorStops: [
+                            { offset: 0, color: '#d4e8f0' },
+                            { offset: 1, color: '#f5faff' }
+                        ]
+                    },
+                    opacity: 0.7
+                },
+                // 动画效果
+                animationDuration: 1000,
+                animationEasing: 'cubicOut',
+                // 标记显示数值
+                label: {
+                    show: true,
+                    position: 'top',
+                    fontSize: 9,
+                    color: '#1f4a5e',
+                    fontWeight: 500,
+                    formatter: function (params) {
+                        return params.value + '';
+                    }
+                }
+            }],
+
+        };
+
+        // 渲染图表
+        myChart.setOption(option);
+
+        // 窗口自适应大小
+        window.addEventListener('resize', function () {
+            myChart.resize();
+        });
+    </script>
+</body>
+
+</html>
